@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="cache.appcache">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عالم الإلكترونيات | PS4 Exploit Host</title>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:light;--navy:#102b57;--blue:#1769d2;--sky:#eaf3ff;--yellow:#ffc928;--ink:#173052;--muted:#68809e;--line:#d7e5f5;--green:#168b55;--red:#d43d4b}
+html,body{min-height:100%;background:#f4f8ff;color:var(--ink);font:15px/1.7 Tahoma,Arial,sans-serif}
+body{padding:22px 14px 30px;background:radial-gradient(circle at 12% 8%,#fff 0,transparent 27%),linear-gradient(135deg,#f7fbff,#e9f2ff 55%,#fff9e7)}
+#w{width:min(100%,850px);margin:auto;background:#fff;border:1px solid #dce8f7;border-radius:25px;overflow:hidden;box-shadow:0 18px 55px rgba(23,76,137,.13)}
+.hero{padding:25px 28px 23px;color:#fff;background:linear-gradient(115deg,#102b57,#1769d2 72%,#2785e9);position:relative;overflow:hidden}
+.hero:after{content:"✕  ○  △  □";position:absolute;left:20px;bottom:-5px;font-size:45px;letter-spacing:9px;color:#ffffff13;direction:ltr}
+.brand{font-size:clamp(22px,4vw,32px);font-weight:900;line-height:1.3}.brand-en{font-size:11px;letter-spacing:.22em;color:#d7e9ff;direction:ltr;text-align:right;margin-top:5px}
+.tag{display:inline-block;margin-top:13px;padding:5px 13px;border-radius:30px;background:var(--yellow);color:#243b5d;font-weight:bold;font-size:12px}
+.content{padding:24px 26px 20px}.section-title{font-weight:900;color:var(--navy);font-size:17px;margin:0 0 12px;display:flex;align-items:center;gap:9px}.section-title:before{content:"";width:5px;height:22px;border-radius:5px;background:var(--yellow)}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:57px;padding:12px 15px;border:1px solid var(--line);border-radius:13px;background:#f8fbff}.lbl{color:var(--muted);font-size:12px;font-weight:bold}.val{text-align:left;word-break:break-word;color:var(--ink);font-weight:800}.ok{color:var(--green)!important}.warn{color:#a86a00!important}.err{color:var(--red)!important}.dim{color:#8495aa!important}
+#picker{margin-top:22px;padding:17px;border:1px solid #dce8f7;border-radius:17px;background:linear-gradient(135deg,#f7fbff,#fff)}.ptitle{font-size:14px;font-weight:900;color:var(--navy);margin-bottom:13px;text-align:center}.btns{display:flex;gap:12px}.btn{flex:1;min-height:49px;padding:13px 16px;background:linear-gradient(120deg,#1769d2,#2785e9);color:#fff;border:0;border-radius:12px;font:bold 14px Tahoma,Arial,sans-serif;cursor:pointer;box-shadow:0 7px 16px #1769d22b;transition:.18s}.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.06)}.btn.ghost{background:#fff;color:var(--navy);border:1px solid #b9cde7;box-shadow:none}.btn:focus{outline:3px solid #ffc928;outline-offset:3px}.btn:disabled{background:#e5eaf1;color:#94a2b4;cursor:not-allowed}
+#note{margin-top:13px;font-size:11px;color:var(--muted);min-height:18px;text-align:center}.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:16px 25px;background:#f5f9ff;border-top:1px solid var(--line);font-size:12px}.contacts{display:flex;gap:18px;flex-wrap:wrap}.contact strong{display:block;color:var(--navy)}.address{color:#526b89}
+@media(max-width:560px){body{padding:10px 8px 20px}#w{border-radius:18px}.hero{padding:21px 18px}.content{padding:19px 15px}.rows{grid-template-columns:1fr}.row{min-height:51px}.footer{padding:14px 16px}.btns{gap:8px}.btn{padding:12px 8px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+
+</head>
+<body>
+<div id="w">
+  <header class="hero"><div class="brand">عالم الإلكترونيات</div><div class="brand-en">ELECTRONIC WORLD</div><div class="tag">بوابة تشغيل ملفات PS4</div></header>
+  <main class="content">
+    <div class="section-title">معلومات الجهاز والتشغيل</div>
+    <div class="rows">
+      <div class="row"><span class="lbl">إصدار النظام · Firmware</span><span class="val" id="v-fw">جاري الكشف...</span></div>
+      <div class="row"><span class="lbl">الدعم · Support</span><span class="val" id="v-sup">—</span></div>
+      <div class="row"><span class="lbl">حالة التشغيل · Status</span><span class="val" id="v-st">جاري فحص النظام...</span></div>
+      <div class="row"><span class="lbl">التخزين المؤقت · Cache</span><span class="val" id="v-cache">—</span></div>
+    </div>
+    <div id="picker"><div class="ptitle" id="picker-title">جاهز للتشغيل</div><div class="btns" id="btn-container"></div></div>
+    <div id="note"></div>
+  </main>
+  <footer class="footer"><div class="contacts"><div class="contact"><strong>حمزة</strong>07703548449</div><div class="contact"><strong>محمد</strong>07705361282</div></div><div class="address">📍 خانقين / شارع الحسينية الكبيرة<br>عمارة محمود بنجشمة / الطابق الأول</div></footer>
+</div>
+
+<script>
+(function () {
+    function $(id) { return document.getElementById(id); }
+    function set(id, txt, cls) {
+        var e = $(id);
+        if (e) {
+            e.textContent = txt;
+            e.className = "val" + (cls ? " " + cls : "");
+        }
+    }
+    function setState(t, c) {
+        var cls = c === "warn" ? "warn" : c === "bad" ? "err" : c === "ok" ? "ok" : "";
+        set("v-st", t, cls);
+    }
+    function setCache(t, ok) {
+        set("v-cache", t, ok ? "ok" : "dim");
+    }
+
+    var params = new URLSearchParams(location.search);
+    /* Every row js/ps4_offsets.js carries, and which kernel stage drives it:
+         10.01-12.02  lapse      (js/chain_lapse.js, 11.52 aliases 11.50)
+         12.50-12.52  poops      (js/chain_poops.js)
+         13.00-13.52  this page  (js/jb.js)
+         14.00-14.02  afterglow  (js/afterglow.js, 14.02 uses goldhen_1402.bin / hen_1404.bin)
+         14.04        afunix     (js/chain_afunix.js + js/stages/, goldhen_1404.bin / hen_1404.bin)
+       13.00 is not poops here: its row has the full kernel table and is
+       proven through the aio chain this page already runs.
+       12.20-12.49 are absent on purpose -- lapse ends at 12.02 and poops
+       starts at 12.50, so nothing drives them. */
+    var SUPPORTED = {
+        1001: 1, 1100: 1, 1150: 1, 1152: 1, 1200: 1, 1202: 1,
+        1250: 1, 1252: 1,
+        1300: 1, 1302: 1, 1304: 1, 1350: 1, 1352: 1, 1400: 1, 1402: 1, 1404: 1,
+    };
+
+    var key = null, fwnum = null;
+    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+    if (m) {
+        var ms = parseInt(m[2], 16).toString(16);
+        if (ms.length < 2) ms = "0" + ms;
+        key = m[1] + "." + ms;
+        fwnum = parseInt(m[1], 10) * 100 + parseInt(ms, 10);
+    }
+
+    var forced = params.get("force") === "1";
+    var supported = forced || (fwnum !== null && SUPPORTED[fwnum] === 1);
+
+    set("v-fw", key || "ليس جهاز PS4", key ? "ok" : "err");
+    set("v-sup", supported ? "مدعوم" : "غير مدعوم", supported ? "ok" : "err");
+
+    function go(payload) {
+        setState("جاري تحميل ملفات التشغيل...", "warn");
+        var options = new URLSearchParams(location.search || location.hash.slice(1));
+        if (payload) options.set("payload", payload);
+        var query = options.toString();
+        location.replace("load.html" + (query ? "#" + query : ""));
+    }
+
+    function showPicker(isSupported) {
+        var picker = $("picker");
+        var container = $("btn-container");
+        var ptitle = $("picker-title");
+
+        picker.style.display = "block";
+        container.innerHTML = "";
+
+        if (!isSupported) {
+            setState("إصدار النظام غير مدعوم", "err");
+            ptitle.textContent = "إصدار غير مدعوم (" + (key || "غير معروف") + ")";
+
+            var btn = document.createElement("button");
+            btn.className = "btn ghost";
+            btn.textContent = "محاولة التشغيل رغم عدم الدعم";
+            btn.onclick = function () { go(); };
+            container.appendChild(btn);
+            btn.focus();
+        } else {
+            setState("Ready", "ok");
+            ptitle.textContent = "اختر ملف التشغيل (اضغط X)";
+
+            /* ── GoldHEN (default, always focused first) ── */
+            var btnGH = document.createElement("button");
+            btnGH.className = "btn";
+            btnGH.textContent = "GoldHEN";
+            btnGH.setAttribute("tabindex", "1");
+            btnGH.onclick = function () { go("goldhen"); };
+
+            /* ── HEN (only reachable by navigating right / sliding pad) ── */
+            var btnHen = document.createElement("button");
+            btnHen.className = "btn ghost";
+            btnHen.textContent = "HEN";
+            btnHen.setAttribute("tabindex", "2");
+            btnHen.onclick = function () { go("hen"); };
+
+            container.appendChild(btnGH);
+            container.appendChild(btnHen);
+
+            /*
+             * Focus GoldHEN immediately. Pressing X on the PS4 controller
+             * fires the focused button immediately.
+             */
+            btnGH.focus();
+
+            var note = $("note");
+            if (note) { note.textContent = ""; }
+
+            /*
+             * Keyboard trap: arrow-key / D-pad navigation between
+             * the two buttons so the PS4 controller works correctly.
+             */
+            function handleNav(e) {
+                var focused = document.activeElement;
+                if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+                    e.preventDefault();
+                    if (focused === btnGH && !btnHen.disabled) { btnHen.focus(); }
+                } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+                    e.preventDefault();
+                    if (focused === btnHen && !btnGH.disabled) { btnGH.focus(); }
+                }
+            }
+
+            btnGH.addEventListener("keydown", handleNav);
+            btnHen.addEventListener("keydown", handleNav);
+        }
+    }
+
+    function promptReload() {
+        setState("Update Ready", "warn");
+        var picker = $("picker");
+        var container = $("btn-container");
+        var ptitle = $("picker-title");
+
+        picker.style.display = "block";
+        ptitle.textContent = "Cache Updated";
+        container.innerHTML = "";
+
+        var btn = document.createElement("button");
+        btn.className = "btn";
+        btn.textContent = "إعادة تحميل الصفحة";
+        btn.onclick = function () { location.reload(); };
+        container.appendChild(btn);
+        btn.focus();
+    }
+
+    var ac = window.applicationCache;
+
+    function cacheReady() {
+        setCache("تم التخزين — جاهز دون إنترنت", true);
+        showPicker(supported);
+    }
+    function cacheError() {
+        if (ac.status === ac.IDLE) return cacheReady();
+        setCache("التخزين غير متاح — اتصل بالإنترنت وأعد التحميل", false);
+        showPicker(supported);
+    }
+    function cacheUpdated() {
+        try { ac.swapCache(); } catch (e) {}
+        setCache("تم تنزيل تحديث — أعد تحميل الصفحة", true);
+        promptReload();
+    }
+    function cacheDownloading() {
+        setCache("جاري تجهيز الملفات للاستخدام دون إنترنت...", false);
+        $("picker").style.display = "none";
+    }
+
+    if (!ac) {
+        setCache("المتصفح لا يدعم التخزين دون إنترنت", false);
+        showPicker(supported);
+    } else {
+        ac.addEventListener("downloading", cacheDownloading, false);
+        ac.addEventListener("progress", function (e) {
+            if (e && e.total) setCache("caching " + Math.round(e.loaded / e.total * 100) + "%", false);
+        }, false);
+        ac.addEventListener("cached",      cacheReady,    false);
+        ac.addEventListener("noupdate",    cacheReady,    false);
+        ac.addEventListener("updateready", cacheUpdated,  false);
+        ac.addEventListener("error",       cacheError,    false);
+        ac.addEventListener("obsolete",    cacheError,    false);
+
+        if      (ac.status === ac.UPDATEREADY)  cacheUpdated();
+        else if (ac.status === ac.IDLE)         cacheReady();
+        else if (ac.status === ac.DOWNLOADING)  cacheDownloading();
+        else if (!navigator.onLine || ac.status === ac.OBSOLETE) cacheError();
+        else setCache("checking cache...", false);
+    }
+})();
+</script>
+</body>
+</html>
