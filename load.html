@@ -55,7 +55,7 @@ body{min-height:100vh;background-color:#eaf3ff;background-image:url("electronic-
           <polyline points="4,13 9,18 20,7" />
         </svg>
       </div>
-      <div id="success-label">تم تشغيل GoldHEN بنجاح</div><div id="success-sub">ELECTRONIC WORLD · PS4</div>
+      <div id="success-label">تم تشغيل GoldHEN بنجاح</div><div id="success-sub">ELECTRONIC WORLD · PS4</div><div id="close-hint" aria-live="polite" style="font-size:12px;color:#68809e"></div>
     </div>
 
     <div id="wrap"><div id="state"></div><div id="out"></div></div>
@@ -195,6 +195,45 @@ body{min-height:100vh;background-color:#eaf3ff;background-image:url("electronic-
           } catch (e) {}
         }
       }
+    </script>
+    <script>
+      // UI-only: attempt to close the browser window after the existing success state.
+      (function () {
+        var timer = null;
+        var attempted = false;
+        function succeeded() {
+          var classes = document.body.classList;
+          return classes.contains("done") && !classes.contains("fail") && !classes.contains("log");
+        }
+        function onStateChange() {
+          if (!succeeded()) {
+            if (timer !== null) clearTimeout(timer);
+            timer = null;
+            return;
+          }
+          if (attempted || timer !== null) return;
+          timer = setTimeout(function () {
+            timer = null;
+            if (!succeeded()) return;
+            attempted = true;
+            try { window.close(); } catch (e) {}
+            setTimeout(function () {
+              if (succeeded() && !window.closed) {
+                document.getElementById("close-hint").textContent =
+                  "إذا بقي المتصفح مفتوحاً، اضغط زر PS للرجوع.";
+              }
+            }, 1000);
+          }, 1500);
+        }
+        if (typeof MutationObserver === "function") {
+          new MutationObserver(onStateChange).observe(document.body, {
+            attributes: true, attributeFilter: ["class"]
+          });
+        } else {
+          setInterval(onStateChange, 500);
+        }
+        onStateChange();
+      })();
     </script>
     <script type="module" src="./js/jb.js" onerror="loaderError()"></script>
   </body>
