@@ -1,8 +1,9 @@
 CACHE MANIFEST
-# 14.02 + 14.04 (Electronic World redesign rev 5)
+# 14.02 + 14.04 (Electronic World poster rev 6)
 
 ./
 index.html
+electronic-world-bg.jpg
 load.html
 load.html?payload=hen
 load.html?payload=hen&log=1
